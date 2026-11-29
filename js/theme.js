@@ -27,13 +27,14 @@
     }
   };
 
+  const t = (text) => (window.WayI18n ? window.WayI18n.t(text) : text);
   const buttons = document.querySelectorAll(".theme-toggle");
 
   const render = () => {
     const isDark = root.classList.contains("dark");
     buttons.forEach((button) => {
       button.setAttribute("aria-pressed", String(isDark));
-      button.setAttribute("aria-label", isDark ? "Перемкнути на світлу тему" : "Перемкнути на темну тему");
+      button.setAttribute("aria-label", t(isDark ? "Перемкнути на світлу тему" : "Перемкнути на темну тему"));
     });
   };
 
@@ -63,6 +64,8 @@
       apply(readStored() || (systemQuery.matches ? "dark" : "light"));
     }
   });
+
+  document.addEventListener("wayua:langchange", render);
 
   render();
 })();

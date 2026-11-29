@@ -7,6 +7,7 @@
 
   // Системне налаштування «зменшити рух»: без автопрокрутки й анімацій.
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const t = (text, vars) => window.WayI18n.t(text, vars);
 
   /* ---------- Обмін міст у формі пошуку ---------- */
   const originInput = document.getElementById("origin");
@@ -21,7 +22,10 @@
       destinationInput.value = originValue;
       originInput.dispatchEvent(new Event("input", { bubbles: true }));
       destinationInput.dispatchEvent(new Event("input", { bubbles: true }));
-      swapStatus.textContent = `Міста поміняно місцями. Звідки: ${originInput.value || "не вказано"}; куди: ${destinationInput.value || "не вказано"}.`;
+      swapStatus.textContent = t("Міста поміняно місцями. Звідки: {from}; куди: {to}.", {
+        from: originInput.value || t("не вказано"),
+        to: destinationInput.value || t("не вказано")
+      });
     });
   }
 
@@ -35,7 +39,7 @@
     const closeMenu = () => {
       if (!isMenuOpen()) return;
       menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Відкрити меню");
+      menuButton.setAttribute("aria-label", t("Відкрити меню"));
       primaryNavigation.classList.remove("flex");
       primaryNavigation.classList.add("hidden");
     };
@@ -43,9 +47,13 @@
     menuButton.addEventListener("click", () => {
       const isExpanded = isMenuOpen();
       menuButton.setAttribute("aria-expanded", String(!isExpanded));
-      menuButton.setAttribute("aria-label", isExpanded ? "Відкрити меню" : "Закрити меню");
+      menuButton.setAttribute("aria-label", t(isExpanded ? "Відкрити меню" : "Закрити меню"));
       primaryNavigation.classList.toggle("hidden", isExpanded);
       primaryNavigation.classList.toggle("flex", !isExpanded);
+    });
+
+    document.addEventListener("wayua:langchange", () => {
+      menuButton.setAttribute("aria-label", t(isMenuOpen() ? "Закрити меню" : "Відкрити меню"));
     });
 
     primaryNavigation.addEventListener("click", (event) => {
@@ -71,6 +79,18 @@
   }
 
   /* ---------- Галерея: Swiper ---------- */
+  // Стан автопрокрутки живе поза initGallery, щоб підпис кнопки перекладався ще до ініціалізації слайдера.
+  const autoplayState = { pausedByUser: reduceMotion, focusInside: false, onScreen: true };
+
+  function renderAutoplayToggle() {
+    const label = document.getElementById("gallery-autoplay-label");
+    const icon = document.getElementById("gallery-autoplay-icon");
+    if (!label || !icon) return;
+    label.textContent = t(autoplayState.pausedByUser ? "Увімкнути автопрокрутку" : "Зупинити автопрокрутку");
+    icon.textContent = autoplayState.pausedByUser ? "▶" : "❚❚";
+  }
+  document.addEventListener("wayua:langchange", renderAutoplayToggle);
+
   const galleryElement = document.querySelector(".gallery-swiper");
 
   // Swiper ініціалізується, лише коли галерея наближається до екрана:
@@ -101,20 +121,18 @@
       },
       a11y: {
         enabled: true,
-        prevSlideMessage: "Попередній слайд",
-        nextSlideMessage: "Наступний слайд",
-        firstSlideMessage: "Це перший слайд",
-        lastSlideMessage: "Це останній слайд",
-        paginationBulletMessage: "Перейти до слайда {{index}}"
+        prevSlideMessage: t("Попередній слайд"),
+        nextSlideMessage: t("Наступний слайд"),
+        firstSlideMessage: t("Це перший слайд"),
+        lastSlideMessage: t("Це останній слайд"),
+        paginationBulletMessage: t("Перейти до слайда {{index}}")
       }
     });
 
     // WCAG 2.2.2: автопрокрутка працює лише коли користувач її не зупинив,
     // фокус не всередині слайдера і слайдер видно на екрані.
     const autoplayToggle = document.getElementById("gallery-autoplay-toggle");
-    const autoplayToggleLabel = document.getElementById("gallery-autoplay-label");
-    const autoplayToggleIcon = document.getElementById("gallery-autoplay-icon");
-    const state = { pausedByUser: reduceMotion, focusInside: false, onScreen: true };
+    const state = autoplayState;
 
     const syncAutoplay = () => {
       const shouldRun = !state.pausedByUser && !state.focusInside && state.onScreen;
@@ -123,12 +141,6 @@
       } else if (!shouldRun && gallerySwiper.autoplay.running) {
         gallerySwiper.autoplay.stop();
       }
-    };
-
-    const renderAutoplayToggle = () => {
-      if (!autoplayToggle || !autoplayToggleLabel || !autoplayToggleIcon) return;
-      autoplayToggleLabel.textContent = state.pausedByUser ? "Увімкнути автопрокрутку" : "Зупинити автопрокрутку";
-      autoplayToggleIcon.textContent = state.pausedByUser ? "▶" : "❚❚";
     };
 
     autoplayToggle?.addEventListener("click", () => {
@@ -159,6 +171,22 @@
 
     renderAutoplayToggle();
     syncAutoplay();
+
+    // Зміна мови: оновлюємо підписи, які Swiper виставляє сам.
+    const refreshSwiperLabels = () => {
+      const a11y = gallerySwiper.params.a11y;
+      a11y.prevSlideMessage = t("Попередній слайд");
+      a11y.nextSlideMessage = t("Наступний слайд");
+      a11y.firstSlideMessage = t("Це перший слайд");
+      a11y.lastSlideMessage = t("Це останній слайд");
+      a11y.paginationBulletMessage = t("Перейти до слайда {{index}}");
+      galleryElement.querySelector(".swiper-button-prev")?.setAttribute("aria-label", a11y.prevSlideMessage);
+      galleryElement.querySelector(".swiper-button-next")?.setAttribute("aria-label", a11y.nextSlideMessage);
+      galleryElement.querySelectorAll(".swiper-pagination-bullet").forEach((bullet, index) => {
+        bullet.setAttribute("aria-label", a11y.paginationBulletMessage.replace("{{index}}", String(index + 1)));
+      });
+    };
+    document.addEventListener("wayua:langchange", refreshSwiperLabels);
   };
 
   // CSS галереї (Swiper, Fancybox) підвантажується разом з ініціалізацією, а не під час завантаження
@@ -202,30 +230,40 @@
   }
 
   /* ---------- Галерея: Fancybox ---------- */
+  // Об’єкти підписів оновлюються на місці під час зміни мови.
+  const fancyboxL10n = {};
+  const fancyboxCarouselL10n = {};
+  const refreshFancyboxL10n = () => {
+    Object.assign(fancyboxL10n, {
+      CLOSE: t("Закрити"),
+      NEXT: t("Наступне фото"),
+      PREV: t("Попереднє фото"),
+      MODAL: t("Закрити перегляд можна клавішею Esc"),
+      ERROR: t("Щось пішло не так, спробуйте пізніше"),
+      IMAGE_ERROR: t("Зображення не знайдено"),
+      TOGGLE_ZOOM: t("Змінити масштаб"),
+      TOGGLEZOOM: t("Змінити масштаб"),
+      ZOOMIN: t("Збільшити"),
+      ZOOMOUT: t("Зменшити"),
+      TOGGLE_FULLSCREEN: t("Повноекранний режим"),
+      TOGGLEFS: t("Повноекранний режим"),
+      DOWNLOAD: t("Завантажити")
+    });
+    Object.assign(fancyboxCarouselL10n, {
+      NEXT: t("Наступне фото"),
+      PREV: t("Попереднє фото"),
+      GOTO: t("Перейти до фото %d")
+    });
+  };
+  refreshFancyboxL10n();
+  document.addEventListener("wayua:langchange", refreshFancyboxL10n);
+
   if (window.Fancybox) {
     window.Fancybox.bind('[data-fancybox="wayua-gallery"]', {
       animated: !reduceMotion,
-      l10n: {
-        CLOSE: "Закрити",
-        NEXT: "Наступне фото",
-        PREV: "Попереднє фото",
-        MODAL: "Закрити перегляд можна клавішею Esc",
-        ERROR: "Щось пішло не так, спробуйте пізніше",
-        IMAGE_ERROR: "Зображення не знайдено",
-        TOGGLE_ZOOM: "Змінити масштаб",
-        TOGGLEZOOM: "Змінити масштаб",
-        ZOOMIN: "Збільшити",
-        ZOOMOUT: "Зменшити",
-        TOGGLE_FULLSCREEN: "Повноекранний режим",
-        TOGGLEFS: "Повноекранний режим",
-        DOWNLOAD: "Завантажити"
-      },
+      l10n: fancyboxL10n,
       Carousel: {
-        l10n: {
-          NEXT: "Наступне фото",
-          PREV: "Попереднє фото",
-          GOTO: "Перейти до фото %d"
-        }
+        l10n: fancyboxCarouselL10n
       },
       showClass: "fancybox-fadeIn",
       hideClass: "fancybox-fadeOut",

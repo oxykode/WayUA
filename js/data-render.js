@@ -57,6 +57,9 @@
   const SOURCE = (routesList || reviewsList).dataset.source;
   const TIMEOUT_MS = 8000;
 
+  const t = (text, vars) => window.WayI18n.t(text, vars);
+  const locale = () => window.WayI18n.locale();
+
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -97,8 +100,8 @@
   function showError(statusEl, retry) {
     statusEl.textContent = "";
     statusEl.className = `mb-3 text-body-sm ${CLS.statusError}`;
-    statusEl.append("Не вдалося завантажити дані. Перевірте з'єднання й спробуйте ще раз.");
-    const button = el("button", CLS.retry, "Повторити");
+    statusEl.append(t("Не вдалося завантажити дані. Перевірте з'єднання й спробуйте ще раз."));
+    const button = el("button", CLS.retry, t("Повторити"));
     button.type = "button";
     button.addEventListener("click", retry);
     statusEl.append(button);
@@ -114,29 +117,32 @@
     reviewsList.replaceChildren(...reviews.map((review) => {
       const card = el("article", CLS.review);
       card.append(
-        el("h3", "sr-only", `Відгук: ${review.name}`),
-        el("blockquote", CLS.quote, `«${review.text}»`)
+        el("h3", "sr-only", t("Відгук: {name}", { name: t(review.name) })),
+        el("blockquote", CLS.quote, `«${t(review.text)}»`)
       );
       const author = el("div", CLS.author);
-      const avatar = el("span", CLS.avatar, review.initials);
+      const avatar = el("span", CLS.avatar, t(review.initials));
       avatar.setAttribute("aria-hidden", "true");
       const info = el("div");
-      info.append(el("p", CLS.authorName, review.name), el("p", CLS.authorRoute, review.route));
+      info.append(el("p", CLS.authorName, t(review.name)), el("p", CLS.authorRoute, t(review.route)));
       author.append(avatar, info);
       card.append(author);
       return card;
     }));
   }
 
+  let loadedReviews = null;
+
   async function initReviews() {
     const status = document.getElementById("reviews-status");
-    resetStatus(status, "Завантаження відгуків…");
+    resetStatus(status, t("Завантаження відгуків…"));
     try {
       const { reviews } = await loadData();
       if (!reviews.length) {
-        resetStatus(status, "Відгуків поки немає.");
+        resetStatus(status, t("Відгуків поки немає."));
         return;
       }
+      loadedReviews = reviews;
       renderReviews(reviews);
       status.textContent = "";
     } catch (error) {
@@ -150,10 +156,13 @@
   const formatDuration = (minutes) => {
     const h = Math.floor(minutes / 60);
     const m = minutes % 60;
-    return m ? `${h} год ${m} хв` : `${h} год`;
+    return m ? t("{h} год {m} хв", { h, m }) : t("{h} год", { h });
   };
 
-  const formatPrice = (value) => `від ${Number(value).toLocaleString("uk-UA")} грн`;
+  const formatPrice = (value) => {
+    const amount = Number(value).toLocaleString(locale());
+    return t("від {price}", { price: window.WayI18n.lang() === "en" ? `UAH ${amount}` : `${amount} грн` });
+  };
 
   function stop(point, isEnd) {
     const li = el("li", isEnd ? CLS.stopEnd : CLS.stopStart);
@@ -167,8 +176,8 @@
     const name = el("strong", CLS.stopName);
     const time = el("time", "", point.time);
     time.dateTime = point.time;
-    name.append(time, ` · ${point.place}`);
-    text.append(name, el("span", CLS.stopCarrier, point.carrier));
+    name.append(time, ` · ${t(point.place)}`);
+    text.append(name, el("span", CLS.stopCarrier, t(point.carrier)));
     li.append(iconBox, text);
     return li;
   }
@@ -179,29 +188,29 @@
     const head = el("div", CLS.head);
     const main = el("div", CLS.headMain);
     const titleRow = el("div", CLS.titleRow);
-    titleRow.append(el("h3", CLS.title, `${route.from} → ${route.to} (через ${route.via})`));
-    route.tags.forEach((tag, index) => titleRow.append(el("span", index === 0 ? CLS.pillMuted : CLS.pillTint, tag)));
-    main.append(titleRow, el("p", CLS.composition, `Склад: ${route.composition}`));
+    titleRow.append(el("h3", CLS.title, t("{from} → {to} (через {via})", { from: t(route.from), to: t(route.to), via: t(route.via) })));
+    route.tags.forEach((tag, index) => titleRow.append(el("span", index === 0 ? CLS.pillMuted : CLS.pillTint, t(tag))));
+    main.append(titleRow, el("p", CLS.composition, t("Склад: {composition}", { composition: t(route.composition) })));
 
     const side = el("div", CLS.side);
     const time = el("div");
-    time.append(el("p", CLS.sideLabel, "Час у дорозі"), el("p", CLS.sideValue, formatDuration(route.durationMinutes)));
+    time.append(el("p", CLS.sideLabel, t("Час у дорозі")), el("p", CLS.sideValue, formatDuration(route.durationMinutes)));
     const link = el("a", CLS.cta);
     link.href = "calculator.html";
-    link.setAttribute("aria-label", `Розрахувати вартість: ${route.from} — ${route.to}`);
-    link.append("Розрахувати ", el("span", "", "↗"));
+    link.setAttribute("aria-label", t("Розрахувати вартість: {from} — {to}", { from: t(route.from), to: t(route.to) }));
+    link.append(`${t("Розрахувати")} `, el("span", "", "↗"));
     link.lastChild.setAttribute("aria-hidden", "true");
     side.append(time, el("strong", CLS.price, formatPrice(route.priceFrom)), link);
     head.append(main, side);
 
     const line = el("ol", CLS.timeline);
-    line.setAttribute("aria-label", `Маршрут: ${route.from} — ${route.via} — ${route.to}`);
+    line.setAttribute("aria-label", t("Маршрут: {from} — {via} — {to}", { from: t(route.from), via: t(route.via), to: t(route.to) }));
     const middle = el("li", CLS.middle);
     const pill = el("span", CLS.bufferPill);
     const check = el("span", CLS.bufferCheck, "✓");
     check.setAttribute("aria-hidden", "true");
     pill.append(check, ` Smart Buffer ${route.buffer}h`);
-    middle.append(pill, el("span", CLS.dash), el("p", CLS.note, route.bufferNote));
+    middle.append(pill, el("span", CLS.dash), el("p", CLS.note, t(route.bufferNote)));
     line.append(stop(route.depart, false), middle, stop(route.arrive, true));
 
     card.append(head, line);
@@ -224,28 +233,31 @@
     const normalize = (value) => value.trim().toLocaleLowerCase("uk");
     let routes = [];
 
+    // Пошук працює і за українською, і за поточною мовою інтерфейсу.
+    const matches = (value, query) => normalize(value).includes(query) || normalize(t(value)).includes(query);
+
     const update = () => {
       const from = normalize(fromInput.value);
       const to = normalize(toInput.value);
       const transport = transportSelect.value;
       const visible = routes
-        .filter((route) => !from || normalize(route.from).includes(from))
-        .filter((route) => !to || normalize(route.to).includes(to) || normalize(route.via).includes(to))
+        .filter((route) => !from || matches(route.from, from))
+        .filter((route) => !to || matches(route.to, to) || matches(route.via, to))
         .filter((route) => !transport || route.transports.includes(transport))
         .sort((a, b) => (sortSelect.value === "time" ? a.durationMinutes - b.durationMinutes : a.priceFrom - b.priceFrom));
 
       if (!visible.length) {
-        routesList.replaceChildren(el("p", CLS.empty, "За цими умовами маршрутів немає. Змініть місто або транспорт чи натисніть «Скинути»."));
-        status.textContent = "Маршрутів не знайдено.";
+        routesList.replaceChildren(el("p", CLS.empty, t("За цими умовами маршрутів немає. Змініть місто або транспорт чи натисніть «Скинути».")));
+        status.textContent = t("Маршрутів не знайдено.");
         return;
       }
       routesList.replaceChildren(...visible.map(routeCard));
-      const label = transport ? `, транспорт: ${TRANSPORT_LABELS[transport]}` : "";
-      status.textContent = `Знайдено маршрутів: ${visible.length}${label}.`;
+      const label = transport ? t(", транспорт: {transport}", { transport: t(TRANSPORT_LABELS[transport]) }) : "";
+      status.textContent = t("Знайдено маршрутів: {n}{label}.", { n: visible.length, label });
     };
 
     const load = async () => {
-      resetStatus(status, "Завантаження маршрутів…");
+      resetStatus(status, t("Завантаження маршрутів…"));
       try {
         routes = (await loadData()).routes;
         update();
@@ -255,12 +267,20 @@
       }
     };
 
+    document.addEventListener("wayua:langchange", () => {
+      if (routes.length) update();
+    });
+
     form.addEventListener("input", update);
     form.addEventListener("change", update);
     form.addEventListener("submit", (event) => event.preventDefault());
     form.addEventListener("reset", () => setTimeout(update)); // скидання значень відбувається після події
     await load();
   }
+
+  document.addEventListener("wayua:langchange", () => {
+    if (loadedReviews) renderReviews(loadedReviews);
+  });
 
   if (routesList) initRoutes();
   if (reviewsList) initReviews();

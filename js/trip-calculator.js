@@ -1,6 +1,11 @@
 (function () {
   "use strict";
 
+  // Переклад і мова (js/i18n.js): текст рахується українською, а t() віддає потрібну мову.
+  const t = (text, vars) => window.WayI18n.t(text, vars);
+  const lang = () => window.WayI18n.lang();
+  const locale = () => window.WayI18n.locale();
+
   // ---------- Бізнес-правила (демонстраційні тарифи, грн) ----------
 
   // Координати міст [широта, довгота] — відстань рахується за ними, а не вводиться вручну.
@@ -80,11 +85,15 @@
     if (BORDER_DESTINATIONS.includes(destination)) {
       const trains = findUzTrains(origin, destination);
       if (trains.length) {
-        return `З міста ${CITIES[origin].name} до міста ${CITIES[destination].name} їде прямий потяг №${trains[0].number} — оберіть «Потяг УЗ».`;
+        return t("З міста {from} до міста {to} їде прямий потяг №{number} — оберіть «Потяг УЗ».", {
+          from: t(CITIES[origin].name),
+          to: t(CITIES[destination].name),
+          number: trains[0].number
+        });
       }
     }
     if (getTransferHubKey(origin, destination) === origin) {
-      return `Пересадка у місті ${CITIES[origin].name} не потрібна — ви виїжджаєте звідти. Оберіть автобус або авто.`;
+      return t("Пересадка у місті {city} не потрібна — ви виїжджаєте звідти. Оберіть автобус або авто.", { city: t(CITIES[origin].name) });
     }
     return "";
   }
@@ -164,17 +173,20 @@
       return "—";
     }
 
-    return `${Math.round(value).toLocaleString("uk-UA")}${NBSP}грн`;
+    const amount = Math.round(value).toLocaleString(locale());
+    return lang() === "en" ? `UAH${NBSP}${amount}` : `${amount}${NBSP}грн`;
   }
 
   function formatDuration(hours) {
     const total = Math.round(hours * 60);
     const h = Math.floor(total / 60);
     const m = total % 60;
-    return m ? `${h}${NBSP}год ${m}${NBSP}хв` : `${h}${NBSP}год`;
+    const text = m ? t("{h} год {m} хв", { h, m }) : t("{h} год", { h });
+    return text.split(" ").join(NBSP);
   }
 
   function formatPassengers(n) {
+    if (lang() === "en") return `${n} ${n === 1 ? "passenger" : "passengers"}`;
     const lastTwo = n % 100;
     const last = n % 10;
     if (last === 1 && lastTwo !== 11) return `${n} пасажир`;
@@ -195,24 +207,24 @@
 
   function validateCity(value, allowed, emptyMessage) {
     if (!value) return emptyMessage;
-    return allowed.includes(value) && hasOwn(CITIES, value) ? "" : "Оберіть місто зі списку.";
+    return allowed.includes(value) && hasOwn(CITIES, value) ? "" : t("Оберіть місто зі списку.");
   }
 
   function validatePassengers(input, mode) {
-    const range = `від ${RULES.passengersMin} до ${RULES.passengersMax}`;
+    const range = t("від {min} до {max}", { min: RULES.passengersMin, max: RULES.passengersMax });
 
-    if (input.validity.badInput) return "Введіть ціле число, наприклад 2.";
+    if (input.validity.badInput) return t("Введіть ціле число, наприклад 2.");
 
     const raw = input.value.trim();
-    if (!raw) return `Вкажіть кількість пасажирів ${range}.`;
+    if (!raw) return t("Вкажіть кількість пасажирів {range}.", { range });
 
     const n = Number(raw);
-    if (!Number.isFinite(n) || !Number.isInteger(n)) return "Кількість пасажирів — ціле число.";
-    if (n < RULES.passengersMin || n > RULES.passengersMax) return `Кількість пасажирів має бути ${range}.`;
+    if (!Number.isFinite(n) || !Number.isInteger(n)) return t("Кількість пасажирів — ціле число.");
+    if (n < RULES.passengersMin || n > RULES.passengersMax) return t("Кількість пасажирів має бути {range}.", { range });
 
     const transport = MODES[mode];
     if (transport && transport.maxPassengers && n > transport.maxPassengers) {
-      return `В авто — не більше ${transport.maxPassengers} пасажирів.`;
+      return t("В авто — не більше {max} пасажирів.", { max: transport.maxPassengers });
     }
 
     return "";
@@ -257,12 +269,12 @@
       {
         input: ui.origin,
         error: byId("trip-origin-error"),
-        validate: () => validateCity(ui.origin.value, ORIGINS, "Оберіть місто виїзду.")
+        validate: () => validateCity(ui.origin.value, ORIGINS, t("Оберіть місто виїзду."))
       },
       {
         input: ui.destination,
         error: byId("trip-destination-error"),
-        validate: () => validateCity(ui.destination.value, DESTINATIONS, "Оберіть місто призначення.")
+        validate: () => validateCity(ui.destination.value, DESTINATIONS, t("Оберіть місто призначення."))
       },
       {
         input: ui.passengers,
@@ -300,16 +312,16 @@
     }
 
     function renderEmpty(hasVisibleErrors) {
-      ui.status.textContent = hasVisibleErrors ? "Перевірте поля" : "Заповніть параметри";
+      ui.status.textContent = t(hasVisibleErrors ? "Перевірте поля" : "Заповніть параметри");
       ui.status.classList.toggle("text-danger", hasVisibleErrors);
       ui.status.classList.toggle("text-brand-primary", !hasVisibleErrors);
       ui.status.classList.toggle("dark:text-brand-accent", !hasVisibleErrors);
       ui.status.classList.toggle("dark:text-red-400", hasVisibleErrors);
       [ui.distance, ui.total, ui.duration, ui.perPerson].forEach((el) => { el.textContent = "—"; });
       itemKeys.forEach((key) => { itemOutputs[key].textContent = "—"; });
-      ui.explanation.textContent = hasVisibleErrors
+      ui.explanation.textContent = t(hasVisibleErrors
         ? "Виправте позначені поля — вартість з’явиться автоматично."
-        : "Оберіть міста, щоб побачити кошторис.";
+        : "Оберіть міста, щоб побачити кошторис.");
     }
 
     // Потяг доступний лише за наявності прямого рейсу УЗ; трансфер не має сенсу до прикордонних міст.
@@ -325,15 +337,17 @@
       ui.trainRadio.disabled = citiesChosen && !trains.length && mode !== "train";
       ui.transferRadio.disabled = Boolean(transferIssue) && mode !== "transfer";
       ui.trainCaption.textContent = !citiesChosen
-        ? TRAIN_CAPTION_DEFAULT
+        ? t(TRAIN_CAPTION_DEFAULT)
         : trains.length
-          ? `№${trains.map((train) => train.number).join(", №")} · 2,0 грн/км`
-          : "немає прямого рейсу УЗ";
+          ? t("№{numbers} · 2,0 грн/км", { numbers: trains.map((train) => train.number).join(", ") })
+          : t("немає прямого рейсу УЗ");
 
       let message = "";
       if (citiesChosen && mode === "train" && !trains.length) {
-        message = `Прямого потяга Укрзалізниці з міста ${CITIES[origin].name} до міста ${CITIES[destination].name} немає. ` +
-          (transferIssue ? "Оберіть автобус або авто." : "Оберіть «Зручний трансфер» або автобус.");
+        message = t("Прямого потяга Укрзалізниці з міста {from} до міста {to} немає.", {
+          from: t(CITIES[origin].name),
+          to: t(CITIES[destination].name)
+        }) + " " + (transferIssue ? t("Оберіть автобус або авто.") : t("Оберіть «Зручний трансфер» або автобус."));
       } else if (mode === "transfer" && transferIssue) {
         message = transferIssue;
       }
@@ -381,33 +395,34 @@
         return ui.origin;
       }
 
-      ui.status.textContent = "Розраховано";
+      ui.status.textContent = t("Розраховано");
       ui.status.classList.remove("text-danger");
       ui.status.classList.add("text-brand-primary", "dark:text-brand-accent");
       ui.status.classList.remove("dark:text-red-400");
-      ui.distance.textContent = `≈${NBSP}${result.distance.toLocaleString("uk-UA")}${NBSP}км`;
+      ui.distance.textContent = t("≈ {n} км", { n: result.distance.toLocaleString(locale()) }).split(" ").join(NBSP);
       ui.total.textContent = formatPrice(result.total);
-      ui.duration.textContent = `≈${NBSP}${formatDuration(result.hours)}` + (roundTrip ? " в один бік" : "");
+      ui.duration.textContent = `≈${NBSP}${formatDuration(result.hours)}` + (roundTrip ? ` ${t("в один бік")}` : "");
       ui.perPerson.textContent = formatPrice(result.perPerson);
-      const tripNote = roundTrip ? ", туди й назад" : "";
+      const tripNote = roundTrip ? t(", туди й назад") : "";
       if (mode === "transfer") {
-        ui.fareLabel.textContent = `Потяг до ${result.hub.nameGenitive} + автобус (${formatPassengers(passengers)}${tripNote})`;
+        ui.fareLabel.textContent = t("Потяг до {hub} + автобус ({pax}{trip})", { hub: t(result.hub.nameGenitive), pax: formatPassengers(passengers), trip: tripNote });
       } else if (MODES[mode].perPassenger) {
-        ui.fareLabel.textContent = `Квитки (${formatPassengers(passengers)}${tripNote})`;
+        ui.fareLabel.textContent = t("Квитки ({pax}{trip})", { pax: formatPassengers(passengers), trip: tripNote });
       } else {
-        ui.fareLabel.textContent = `Пальне${roundTrip ? " (туди й назад)" : ""}`;
+        ui.fareLabel.textContent = t("Пальне{trip}", { trip: roundTrip ? t(" (туди й назад)") : "" });
       }
       itemKeys.forEach((key) => {
         const value = result.items[key];
         itemOutputs[key].textContent = key === "discount" && value ? `−${formatPrice(value)}` : formatPrice(value);
       });
       const modeName = mode === "train"
-        ? `потяг УЗ №${modeCheck.trains[0].number} ${modeCheck.trains[0].route}`
-        : MODES[mode].name;
+        ? t("потяг УЗ №{number} {route}", { number: modeCheck.trains[0].number, route: t(modeCheck.trains[0].route) })
+        : t(MODES[mode].name);
       ui.explanation.textContent =
-        `${CITIES[ui.origin.value].name} → ${result.hub ? result.hub.name + " → " : ""}${CITIES[ui.destination.value].name}: ${modeName}, ` +
-        `${formatPassengers(passengers)}, з урахуванням ~${result.borderHours}${NBSP}год на кордоні. ` +
-        "Ціни орієнтовні, на основі демонстраційних тарифів.";
+        `${t(CITIES[ui.origin.value].name)} → ${result.hub ? t(result.hub.name) + " → " : ""}${t(CITIES[ui.destination.value].name)}: ${modeName}, ` +
+        `${formatPassengers(passengers)}, ` +
+        t("з урахуванням ~{h} год на кордоні.", { h: result.borderHours }) + " " +
+        t("Ціни орієнтовні, на основі демонстраційних тарифів.");
 
       return null;
     }
@@ -440,6 +455,9 @@
       touched.clear();
       window.requestAnimationFrame(update);
     });
+
+    // Зміна мови: перемальовуємо результат і повідомлення про помилки.
+    document.addEventListener("wayua:langchange", update);
 
     update();
   }

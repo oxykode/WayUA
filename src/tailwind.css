@@ -109,6 +109,16 @@
   font-weight: 800;
 }
 
+/* Англійська: до застосування перекладу текст не показуємо, щоб не було спалаху українського. Якщо переклад не
+   завантажився, через 3 с сторінка все одно показується (запасний варіант без JS). */
+html.i18n-pending body {
+  visibility: hidden;
+  animation: i18n-reveal 0s 3s forwards;
+}
+@keyframes i18n-reveal {
+  to { visibility: visible; }
+}
+
 /* ---------- Темна тема: нативні контролі та галерея (решта — утиліти dark: у розмітці) ---------- */
 html.dark {
   color-scheme: dark;

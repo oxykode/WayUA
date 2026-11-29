@@ -1,0 +1,54 @@
+<svg width="538" height="372" viewBox="0 0 538 372" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="26" y="1" width="491.17" height="320"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_0_26_5517_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="12">
+<rect x="38" y="13" width="467.167" height="296" rx="16" fill="white" fill-opacity="0.05"/>
+<rect x="38.5" y="13.5" width="466.167" height="295" rx="15.5" stroke="white" stroke-opacity="0.1"/>
+<g filter="url(#filter1_d_26_5517)">
+<rect x="38" y="13" width="467.17" height="296" rx="16" fill="white" fill-opacity="0.01" shape-rendering="crispEdges"/>
+</g>
+<mask id="path-4-inside-1_26_5517" fill="white">
+<path d="M59 34H484.167V65H59V34Z"/>
+</mask>
+<path d="M484.167 65V64H59V65V66H484.167V65Z" fill="white" fill-opacity="0.1" mask="url(#path-4-inside-1_26_5517)"/>
+<path d="M64.3333 51.6667V48.3333C64.3333 47.7111 64.2389 47.25 64.05 46.95C63.8611 46.65 63.6111 46.3556 63.3 46.0667L64.25 45.1167C64.3833 45.2389 64.5111 45.3695 64.6333 45.5083C64.7556 45.6472 64.8778 45.7945 65 45.95C65.1556 45.7389 65.3139 45.5528 65.475 45.3917C65.6361 45.2306 65.8 45.0722 65.9667 44.9167C66.3889 44.5278 66.7722 44.0778 67.1167 43.5667C67.4611 43.0556 67.6444 42.1611 67.6667 40.8833L66.6167 41.9333L65.6667 41L68.3333 38.3333L71 41L70.0667 41.9333L69 40.8833C68.9778 42.4722 68.7333 43.6028 68.2667 44.275C67.8 44.9472 67.3333 45.4945 66.8667 45.9167C66.5111 46.2389 66.2222 46.5528 66 46.8583C65.7778 47.1639 65.6667 47.6556 65.6667 48.3333V51.6667H64.3333ZM61.1333 42.45C61.0889 42.2278 61.0583 41.9833 61.0417 41.7167C61.025 41.45 61.0111 41.1722 61 40.8833L59.9333 41.9333L59 41L61.6667 38.3333L64.3333 41L63.3833 41.9333L62.3333 40.9C62.3333 41.1333 62.3444 41.3528 62.3667 41.5583C62.3889 41.7639 62.4111 41.9556 62.4333 42.1333L61.1333 42.45ZM62.5667 45.3833C62.3444 45.15 62.1306 44.8778 61.925 44.5667C61.7194 44.2556 61.5389 43.8722 61.3833 43.4167L62.6667 43.1C62.7778 43.4 62.9056 43.6556 63.05 43.8667C63.1944 44.0778 63.35 44.2667 63.5167 44.4333L62.5667 45.3833Z" fill="#00F0FF"/>
+<rect x="360.807" y="34" width="123.36" height="22" rx="4" fill="#00F0FF" fill-opacity="0.15"/>
+<rect x="361.307" y="34.5" width="122.36" height="21" rx="3.5" stroke="#00F0FF" stroke-opacity="0.3"/>
+<path d="M88.3125 105.364H454.858" stroke="white" stroke-opacity="0.1" stroke-width="1.01818"/>
+<path d="M88.3125 141H454.858" stroke="white" stroke-opacity="0.1" stroke-width="1.01818"/>
+<path d="M88.3125 176.636H454.858" stroke="white" stroke-opacity="0.1" stroke-width="1.01818"/>
+<path d="M108.676 171.545C200.312 166.455 246.13 125.727 286.858 125.727C342.858 125.727 378.494 105.364 434.494 105.364" stroke="#00F0FF" stroke-width="2.54545" stroke-dasharray="6.11 6.11"/>
+<path d="M103.585 171.545C103.585 174.355 105.866 176.636 108.676 176.636C111.486 176.636 113.767 174.355 113.767 171.545C113.767 168.736 111.486 166.455 108.676 166.455C105.866 166.455 103.585 168.736 103.585 171.545Z" fill="#00F0FF"/>
+<path d="M281.765 125.727C281.765 128.537 284.046 130.818 286.856 130.818C289.665 130.818 291.946 128.537 291.946 125.727C291.946 122.918 289.665 120.636 286.856 120.636C284.046 120.636 281.765 122.918 281.765 125.727Z" fill="white"/>
+<path d="M429.4 105.364C429.4 108.173 431.682 110.455 434.491 110.455C437.301 110.455 439.582 108.173 439.582 105.364C439.582 102.554 437.301 100.273 434.491 100.273C431.682 100.273 429.4 102.554 429.4 105.364Z" fill="#00F0FF"/>
+<rect x="207.349" y="201" width="115.91" height="42" rx="12" fill="#00F0FF" fill-opacity="0.2"/>
+<rect x="207.849" y="201.5" width="114.91" height="41" rx="11.5" stroke="#00F0FF" stroke-opacity="0.4"/>
+<mask id="path-26-inside-2_26_5517" fill="white">
+<path d="M59 263H484.167V288H59V263Z"/>
+</mask>
+<path d="M59 263V264H484.167V263V262H59V263Z" fill="white" fill-opacity="0.1" mask="url(#path-26-inside-2_26_5517)"/>
+<path d="M63.4333 286.125L62.325 284.258L60.225 283.792L60.4292 281.633L59 280L60.4292 278.367L60.225 276.208L62.325 275.742L63.4333 273.875L65.4167 274.721L67.4 273.875L68.5083 275.742L70.6083 276.208L70.4042 278.367L71.8333 280L70.4042 281.633L70.6083 283.792L68.5083 284.258L67.4 286.125L65.4167 285.279L63.4333 286.125ZM63.9292 284.637L65.4167 283.996L66.9333 284.637L67.75 283.238L69.3542 282.858L69.2083 281.225L70.2875 280L69.2083 278.746L69.3542 277.112L67.75 276.763L66.9042 275.362L65.4167 276.004L63.9 275.362L63.0833 276.763L61.4792 277.112L61.625 278.746L60.5458 280L61.625 281.225L61.4792 282.887L63.0833 283.238L63.9292 284.637ZM64.8042 282.071L68.1 278.775L67.2833 277.929L64.8042 280.408L63.55 279.183L62.7333 280L64.8042 282.071Z" fill="#10B981"/>
+<text x="81.6" y="53" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.6" fill="white" fill-opacity="0.8">CONNECTION CORRIDOR WUA-7429</text>
+<text x="422.5" y="48.5" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#00F0FF">Online vector ↗</text>
+<text x="59.9" y="222" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="white">Kyiv</text>
+<text x="62.8" y="239.5" font-family="Inter, Arial, sans-serif" font-size="10" fill="white" fill-opacity="0.6">06:30 • UZ train</text>
+<text x="265.3" y="218" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#00F0FF">Kraków Hub</text>
+<text x="265.3" y="234.5" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="white">Smart Buffer 4.5h</text>
+<text x="484" y="222" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="end" fill="white">Rome FCO</text>
+<text x="484" y="239.5" font-family="Inter, Arial, sans-serif" font-size="10" text-anchor="end" fill="white" fill-opacity="0.6">18:45 • Flight</text>
+<text x="76.9" y="284" font-family="Inter, Arial, sans-serif" font-size="10" fill="white" fill-opacity="0.7">Customs traffic under control</text>
+<text x="484" y="284" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="end" fill="#00F0FF">99.4% guaranteed connections</text>
+</g>
+<defs>
+<clipPath id="bgblur_0_26_5517_clip_path" transform="translate(-26 -1)"><rect x="38" y="13" width="467.167" height="296" rx="16"/>
+</clipPath><filter id="filter1_d_26_5517" x="0" y="0" width="543.17" height="372" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="12" operator="erode" in="SourceAlpha" result="effect1_dropShadow_26_5517"/>
+<feOffset dy="25"/>
+<feGaussianBlur stdDeviation="25"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_26_5517"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_26_5517" result="shape"/>
+</filter>
+</defs>
+</svg>

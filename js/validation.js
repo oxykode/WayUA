@@ -4,6 +4,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("contact-form");
+  const t = (text) => window.WayI18n.t(text);
 
   if (!form) {
     return;
@@ -59,35 +60,35 @@ document.addEventListener("DOMContentLoaded", () => {
     const value = field.value.trim();
 
     if (fieldName === "name") {
-      if (!value) return "Введіть ваше ім’я.";
-      if (value.length < 2) return "Ім’я повинно містити щонайменше 2 символи.";
+      if (!value) return t("Введіть ваше ім’я.");
+      if (value.length < 2) return t("Ім’я повинно містити щонайменше 2 символи.");
       if (value.length > 60 || !/^[\p{L}\s'’-]+$/u.test(value)) {
-        return "Введіть коректне ім’я (до 60 символів).";
+        return t("Введіть коректне ім’я (до 60 символів).");
       }
     }
 
     if (fieldName === "email") {
-      if (!value) return "Введіть електронну адресу.";
+      if (!value) return t("Введіть електронну адресу.");
       if (field.value.length > 254 || !isValidEmail(value)) {
-        return "Введіть коректну електронну адресу, наприклад: example@gmail.com.";
+        return t("Введіть коректну електронну адресу, наприклад: example@gmail.com.");
       }
     }
 
     if (fieldName === "phone") {
-      if (!value) return "Введіть номер телефону.";
+      if (!value) return t("Введіть номер телефону.");
       if (!phonePattern.test(field.value)) {
-        return "Введіть номер у форматі +380XXXXXXXXX без пробілів.";
+        return t("Введіть номер у форматі +380XXXXXXXXX без пробілів.");
       }
     }
 
     if (fieldName === "message") {
-      if (!value) return "Опишіть ваше звернення.";
-      if (value.length < 10) return "Повідомлення повинно містити щонайменше 10 символів.";
-      if (value.length > 1000) return "Повідомлення повинно містити не більше 1000 символів.";
+      if (!value) return t("Опишіть ваше звернення.");
+      if (value.length < 10) return t("Повідомлення повинно містити щонайменше 10 символів.");
+      if (value.length > 1000) return t("Повідомлення повинно містити не більше 1000 символів.");
     }
 
     if (fieldName === "consent" && !field.checked) {
-      return "Для продовження необхідно підтвердити згоду.";
+      return t("Для продовження необхідно підтвердити згоду.");
     }
 
     return "";
@@ -158,6 +159,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   fields.consent.addEventListener("blur", () => {
     validateField("consent");
+  });
+
+  // Зміна мови: перекладаємо повідомлення, які вже показані.
+  document.addEventListener("wayua:langchange", () => {
+    [...textFieldNames, "consent"].forEach((fieldName) => {
+      if (fields[fieldName].getAttribute("aria-invalid") === "true") validateField(fieldName);
+    });
   });
 
   validationModalClose.addEventListener("click", () => {
