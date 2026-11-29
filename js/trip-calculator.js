@@ -184,12 +184,12 @@
 
   // Класи стану поля: звичайний / помилка (включно зі станом фокуса).
   const INPUT_STATE_CLASSES = Object.freeze({
-    normal: ["border-field", "focus:border-brand-secondary", "focus:ring-brand-tint"],
+    normal: ["border-field", "dark:border-slate-500", "focus:border-brand-secondary", "dark:focus:border-brand-accent", "focus:ring-brand-tint"],
     error: ["border-danger", "focus:border-danger", "focus:ring-danger/20"]
   });
 
   const FRAME_STATE_CLASSES = Object.freeze({
-    normal: ["border-field", "focus-within:border-brand-secondary", "focus-within:ring-brand-tint"],
+    normal: ["border-field", "dark:border-slate-500", "focus-within:border-brand-secondary", "dark:focus-within:border-brand-accent", "focus-within:ring-brand-tint"],
     error: ["border-danger", "focus-within:border-danger", "focus-within:ring-danger/20"]
   });
 
@@ -303,6 +303,8 @@
       ui.status.textContent = hasVisibleErrors ? "Перевірте поля" : "Заповніть параметри";
       ui.status.classList.toggle("text-danger", hasVisibleErrors);
       ui.status.classList.toggle("text-brand-primary", !hasVisibleErrors);
+      ui.status.classList.toggle("dark:text-brand-accent", !hasVisibleErrors);
+      ui.status.classList.toggle("dark:text-red-400", hasVisibleErrors);
       [ui.distance, ui.total, ui.duration, ui.perPerson].forEach((el) => { el.textContent = "—"; });
       itemKeys.forEach((key) => { itemOutputs[key].textContent = "—"; });
       ui.explanation.textContent = hasVisibleErrors
@@ -381,7 +383,8 @@
 
       ui.status.textContent = "Розраховано";
       ui.status.classList.remove("text-danger");
-      ui.status.classList.add("text-brand-primary");
+      ui.status.classList.add("text-brand-primary", "dark:text-brand-accent");
+      ui.status.classList.remove("dark:text-red-400");
       ui.distance.textContent = `≈${NBSP}${result.distance.toLocaleString("uk-UA")}${NBSP}км`;
       ui.total.textContent = formatPrice(result.total);
       ui.duration.textContent = `≈${NBSP}${formatDuration(result.hours)}` + (roundTrip ? " в один бік" : "");

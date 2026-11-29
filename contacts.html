@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Напишіть команді WayUA: форма зворотного зв'язку з перевіркою даних, телефон, Telegram і електронна пошта.">
+  <meta name="color-scheme" content="light dark">
+  <title>Контакти — WayUA</title>
+  <link rel="canonical" href="https://way-ua.vercel.app/contacts.html">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <!-- Тема застосовується до першого кадру, щоб не було спалаху світлої сторінки (ключ той самий, що в js/theme.js) -->
+  <script>try{var t=localStorage.getItem("wayua-theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
+  <!-- Open Graph / Twitter Card: прев'ю посилання в соцмережах і месенджерах -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WayUA">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:url" content="https://way-ua.vercel.app/contacts.html">
+  <meta property="og:title" content="Контакти — WayUA">
+  <meta property="og:description" content="Напишіть команді WayUA: форма зворотного зв'язку з перевіркою даних, телефон, Telegram і електронна пошта.">
+  <meta property="og:image" content="https://way-ua.vercel.app/assets/image/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WayUA: подорожуй до Європи без страху пропустити свій літак — на тлі Золотих воріт у Києві">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tailwind.css">
+  <!-- Скрипти з defer: завантажуються паралельно з HTML і виконуються по черзі до DOMContentLoaded -->
+  <script src="js/theme.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <!-- Vercel Web Analytics: безкоштовна аналітика відвідувань без cookie (скрипт віддає сам Vercel після ввімкнення Analytics у проєкті) -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="bg-page font-sans text-body leading-body text-copy-primary dark:bg-dark-page dark:text-slate-100">
+  <a class="fixed left-2 top-2 z-[1000] -translate-y-[200%] rounded-control bg-white px-3 py-2 text-copy-primary focus:translate-y-0 focus:outline focus:outline-[3px] focus:outline-slate-900 focus:outline-offset-2 focus:shadow-[0_0_0_5px_#FFFFFF] dark:bg-dark-surface dark:text-slate-100" href="#main">Перейти до основного вмісту</a>
+
+  <header class="bg-page px-4 py-4 text-copy-primary sm:px-6 dark:bg-dark-page dark:text-slate-100">
+    <div class="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center justify-between gap-3 rounded-panel border border-muted bg-white px-4 py-2 shadow-card sm:flex sm:flex-wrap dark:border-slate-700 dark:bg-dark-surface">
+      <a class="inline-flex shrink-0 items-center gap-1 font-brand text-body font-extrabold text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 sm:gap-2 sm:text-body-lg dark:text-slate-100 dark:focus-visible:ring-brand-accent" href="index.html">
+        <img class="h-8 w-8 rounded-control object-contain sm:h-9 sm:w-9" src="assets/icons/logo.svg" alt="" aria-hidden="true">
+        <span class="text-brand-secondary dark:text-brand-accent">Way</span><span class="sr-only">UA — на головну</span>
+      </a>
+      <button class="mobile-menu-button inline-flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-1 rounded-control border border-muted bg-page text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 xl:hidden dark:border-slate-700 dark:bg-dark-page dark:text-slate-100 dark:focus-visible:ring-brand-accent" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="block h-0.5 w-menu-icon rounded-full bg-current" aria-hidden="true"></span>
+        <span class="block h-0.5 w-menu-icon rounded-full bg-current" aria-hidden="true"></span>
+        <span class="block h-0.5 w-menu-icon rounded-full bg-current" aria-hidden="true"></span>
+      </button>
+      <nav class="order-3 hidden w-full flex-1 flex-col gap-0 rounded-xl border border-muted bg-white p-2 shadow-card xl:order-none xl:flex xl:w-auto xl:flex-row xl:items-center xl:justify-center xl:gap-2 xl:border-0 xl:p-0 xl:shadow-none dark:border-slate-700 dark:bg-dark-surface" id="primary-navigation" aria-label="Головна навігація">
+        <a class="flex min-h-12 flex-1 items-center justify-center [overflow-wrap:anywhere] rounded-xl px-3 py-2 text-center text-body-sm font-bold leading-heading transition-[color,background-color] duration-180 hover:bg-page hover:text-copy-primary focus-visible:bg-page focus-visible:text-copy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary xl:whitespace-nowrap text-copy-secondary dark:hover:bg-dark-page dark:hover:text-slate-100 dark:focus-visible:bg-dark-page dark:focus-visible:text-slate-100 dark:focus-visible:ring-brand-accent dark:text-slate-400" href="index.html">Головна</a>
+        <a class="flex min-h-12 flex-1 items-center justify-center [overflow-wrap:anywhere] rounded-xl px-3 py-2 text-center text-body-sm font-bold leading-heading transition-[color,background-color] duration-180 hover:bg-page hover:text-copy-primary focus-visible:bg-page focus-visible:text-copy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary xl:whitespace-nowrap text-copy-secondary dark:hover:bg-dark-page dark:hover:text-slate-100 dark:focus-visible:bg-dark-page dark:focus-visible:text-slate-100 dark:focus-visible:ring-brand-accent dark:text-slate-400" href="calculator.html">Калькулятор</a>
+        <a class="flex min-h-12 flex-1 items-center justify-center [overflow-wrap:anywhere] rounded-xl px-3 py-2 text-center text-body-sm font-bold leading-heading transition-[color,background-color] duration-180 hover:bg-page hover:text-copy-primary focus-visible:bg-page focus-visible:text-copy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary xl:whitespace-nowrap text-copy-secondary dark:hover:bg-dark-page dark:hover:text-slate-100 dark:focus-visible:bg-dark-page dark:focus-visible:text-slate-100 dark:focus-visible:ring-brand-accent dark:text-slate-400" href="routes.html">Напрямки</a>
+        <a class="flex min-h-12 flex-1 items-center justify-center [overflow-wrap:anywhere] rounded-xl px-3 py-2 text-center text-body-sm font-bold leading-heading transition-[color,background-color] duration-180 hover:bg-page hover:text-copy-primary focus-visible:bg-page focus-visible:text-copy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary xl:whitespace-nowrap text-copy-secondary dark:hover:bg-dark-page dark:hover:text-slate-100 dark:focus-visible:bg-dark-page dark:focus-visible:text-slate-100 dark:focus-visible:ring-brand-accent dark:text-slate-400" href="about.html">Про сервіс</a>
+        <a class="flex min-h-12 flex-1 items-center justify-center [overflow-wrap:anywhere] rounded-xl px-3 py-2 text-center text-body-sm font-bold leading-heading transition-[color,background-color] duration-180 hover:bg-page hover:text-copy-primary focus-visible:bg-page focus-visible:text-copy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary xl:whitespace-nowrap bg-page text-copy-primary dark:hover:bg-dark-page dark:hover:text-slate-100 dark:focus-visible:bg-dark-page dark:focus-visible:text-slate-100 dark:focus-visible:ring-brand-accent dark:bg-dark-page dark:text-slate-100" href="contacts.html" aria-current="page">Контакти</a>
+      </nav>
+      <div class="col-span-2 col-start-1 row-start-2 flex w-full shrink-0 items-center gap-3 sm:col-auto sm:row-auto sm:ml-auto sm:w-auto">
+        <button class="theme-toggle inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-muted bg-page text-brand-primary transition-colors duration-180 hover:border-brand-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary dark:border-slate-700 dark:bg-dark-page dark:text-slate-100 dark:hover:border-brand-accent dark:focus-visible:ring-brand-accent" type="button" aria-pressed="false" aria-label="Перемкнути на темну тему">
+          <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <div class="hidden items-center gap-1 rounded-xl border border-muted bg-page p-1 xl:inline-flex dark:border-slate-700 dark:bg-dark-page" role="group" aria-label="Мова інтерфейсу">
+          <button class="grid min-h-12 min-w-11 place-items-center rounded-control bg-brand-primary text-body-xs font-bold text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary dark:focus-visible:ring-brand-accent" type="button" lang="uk" aria-pressed="true">UA</button>
+          <button class="min-h-12 min-w-11 rounded-control text-body-xs font-bold text-copy-secondary disabled:cursor-not-allowed disabled:opacity-75 dark:text-slate-400" type="button" lang="en" aria-pressed="false" disabled title="Англомовна версія ще не доступна">EN</button>
+        </div>
+        <a class="inline-flex min-h-12 w-full flex-1 items-center justify-center gap-2 whitespace-normal rounded-xl bg-brand-accent px-4 py-2 text-body-xs font-bold text-brand-primary transition-colors duration-180 hover:bg-brand-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary active:bg-brand-accent-active sm:w-auto sm:flex-none sm:whitespace-nowrap dark:focus-visible:ring-brand-accent" href="index.html#search">Запланувати поїздку <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="bg-brand-primary py-10 text-white md:py-14" aria-labelledby="page-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <p class="text-body-xs font-semibold uppercase tracking-[0.08em] text-brand-accent">Контакти</p>
+        <h1 class="mb-3 mt-2 text-hero font-extrabold leading-heading tracking-tight text-white" id="page-title">Зв’яжіться з нами</h1>
+        <p class="max-w-hero-copy text-body leading-body text-muted-inverse">Є питання про маршрут чи Smart Buffer? Напишіть — команда WayUA допоможе підібрати поїздку.</p>
+      </div>
+    </section>
+
+    <section class="bg-page px-4 pb-8 sm:px-6 md:pb-16 dark:bg-dark-page" id="feedback" aria-labelledby="feedback-title">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 rounded-panel border border-muted bg-white p-5 shadow-card md:grid-cols-[minmax(220px,0.7fr)_minmax(0,1.3fr)] md:p-8 dark:border-slate-700 dark:bg-dark-surface">
+        <div>
+          <p class="text-body-xs font-semibold uppercase tracking-[0.08em] text-brand-secondary dark:text-brand-accent">Зворотний зв’язок</p>
+          <h2 class="mb-3 mt-2 text-section-mobile font-bold md:text-heading-md" id="feedback-title">Є питання про подорож?</h2>
+          <p class="max-w-footer-copy text-body-sm text-copy-secondary dark:text-slate-400">Напишіть нам, і команда WayUA допоможе підібрати маршрут або відповість на питання про Smart Buffer.</p>
+        </div>
+
+        <form class="grid grid-cols-1 gap-4 md:grid-cols-2" id="contact-form" novalidate>
+          <div class="min-w-0">
+            <label class="mb-2 block text-body-xs font-semibold text-copy-secondary dark:text-slate-400" for="contact-name">Ім’я <span class="text-danger dark:text-red-400" aria-hidden="true">*</span></label>
+            <input class="contact-control block min-h-12 w-full rounded-control border border-field bg-page px-3 py-2 text-base text-copy-primary outline-none transition duration-180 placeholder:text-copy-secondary focus:border-brand-secondary focus:ring-2 focus:ring-brand-tint md:text-body dark:border-slate-500 dark:bg-dark-page dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-brand-accent" id="contact-name" name="name" type="text" minlength="2" maxlength="60" autocomplete="name" placeholder="Олена" required aria-describedby="contact-name-error">
+            <p class="mt-1 hidden text-body-xs text-danger dark:text-red-400" id="contact-name-error" role="alert"></p>
+          </div>
+
+          <div class="min-w-0">
+            <label class="mb-2 block text-body-xs font-semibold text-copy-secondary dark:text-slate-400" for="contact-email">Електронна пошта <span class="text-danger dark:text-red-400" aria-hidden="true">*</span></label>
+            <input class="contact-control block min-h-12 w-full rounded-control border border-field bg-page px-3 py-2 text-base text-copy-primary outline-none transition duration-180 placeholder:text-copy-secondary focus:border-brand-secondary focus:ring-2 focus:ring-brand-tint md:text-body dark:border-slate-500 dark:bg-dark-page dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-brand-accent" id="contact-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="example@gmail.com" required aria-describedby="contact-email-error">
+            <p class="mt-1 hidden text-body-xs text-danger dark:text-red-400" id="contact-email-error" role="alert"></p>
+          </div>
+
+          <div class="min-w-0 md:col-span-2">
+            <label class="mb-2 block text-body-xs font-semibold text-copy-secondary dark:text-slate-400" for="contact-phone">Номер телефону <span class="text-danger dark:text-red-400" aria-hidden="true">*</span></label>
+            <input class="contact-control block min-h-12 w-full rounded-control border border-field bg-page px-3 py-2 text-base text-copy-primary outline-none transition duration-180 placeholder:text-copy-secondary focus:border-brand-secondary focus:ring-2 focus:ring-brand-tint md:text-body dark:border-slate-500 dark:bg-dark-page dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-brand-accent" id="contact-phone" name="phone" type="tel" maxlength="13" autocomplete="tel" inputmode="tel" placeholder="+380XXXXXXXXX" required aria-describedby="contact-phone-hint contact-phone-error">
+            <p class="mt-1 text-body-xs text-copy-secondary dark:text-slate-400" id="contact-phone-hint">Формат: +380 і рівно 9 цифр без пробілів.</p>
+            <p class="mt-1 hidden text-body-xs text-danger dark:text-red-400" id="contact-phone-error" role="alert"></p>
+          </div>
+
+          <div class="min-w-0 md:col-span-2">
+            <div class="mb-2 flex items-center justify-between gap-3">
+              <label class="text-body-xs font-semibold text-copy-secondary dark:text-slate-400" for="contact-message">Повідомлення <span class="text-danger dark:text-red-400" aria-hidden="true">*</span></label>
+              <span class="text-caption text-copy-secondary dark:text-slate-400" id="message-counter" aria-live="polite">0 / 1000</span>
+            </div>
+            <textarea class="contact-control block min-h-[120px] w-full resize-y rounded-control border border-field bg-page px-3 py-2 text-base text-copy-primary outline-none transition duration-180 placeholder:text-copy-secondary focus:border-brand-secondary focus:ring-2 focus:ring-brand-tint md:text-body dark:border-slate-500 dark:bg-dark-page dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-brand-accent" id="contact-message" name="message" minlength="10" maxlength="1000" placeholder="Опишіть ваше питання" required aria-describedby="contact-message-error message-counter"></textarea>
+            <p class="mt-1 hidden text-body-xs text-danger dark:text-red-400" id="contact-message-error" role="alert"></p>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="flex min-h-12 items-start gap-3 rounded-control py-2 text-body-sm text-copy-primary dark:text-slate-100">
+              <input class="mt-0.5 h-5 w-5 shrink-0 accent-brand-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 dark:focus-visible:ring-brand-accent" id="contact-consent" name="consent" type="checkbox" required aria-describedby="contact-consent-error">
+              <span>Погоджуюся на обробку персональних даних. <a class="font-semibold text-brand-secondary underline underline-offset-2 dark:text-brand-accent" href="#privacy-policy">Політика конфіденційності</a></span>
+            </label>
+            <p class="ml-8 hidden text-body-xs text-danger dark:text-red-400" id="contact-consent-error" role="alert"></p>
+          </div>
+
+          <div class="md:col-span-2">
+            <button class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-accent px-5 py-2 text-body-xs font-bold text-brand-primary transition-colors duration-180 hover:bg-brand-accent-hover active:bg-brand-accent-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary disabled:cursor-not-allowed disabled:opacity-70 dark:focus-visible:ring-brand-accent" id="contact-submit" type="submit">Надіслати</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <dialog class="fixed inset-0 m-auto w-[calc(100%-32px)] max-w-md rounded-panel border border-muted bg-white p-6 text-copy-primary shadow-hero backdrop:bg-brand-primary/70 backdrop:backdrop-blur-sm sm:p-8 dark:border-slate-700 dark:bg-dark-surface dark:text-slate-100" id="validation-modal" aria-labelledby="validation-modal-title" aria-describedby="validation-modal-description">
+      <div class="text-center">
+        <span class="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-brand-tint text-heading-sm font-bold text-brand-secondary dark:text-brand-accent" aria-hidden="true">i</span>
+        <h2 class="mb-2 text-heading-sm font-bold" id="validation-modal-title">Перевірку пройдено</h2>
+        <p class="mb-6 text-body text-copy-secondary dark:text-slate-400" id="validation-modal-description">Перевірку пройдено, поля очищено. Форма поки не підключена до сервера, тому дані не були надіслані.</p>
+        <button class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-accent px-5 py-2 text-body-xs font-bold text-brand-primary transition-colors duration-180 hover:bg-brand-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 dark:focus-visible:ring-brand-accent" id="validation-modal-close" type="button">Закрити</button>
+      </div>
+    </dialog>
+
+    <section class="bg-page px-4 pb-8 sm:px-6 md:pb-16 dark:bg-dark-page" aria-labelledby="support-title">
+      <div class="mx-auto max-w-7xl">
+        <h2 class="mb-4 text-section-mobile font-bold md:text-heading-md" id="support-title">Інші способи зв’язку</h2>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <a class="flex flex-col rounded-xl border border-muted bg-white p-5 shadow-card transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary dark:border-slate-700 dark:bg-dark-surface dark:focus-visible:ring-brand-accent" href="tel:0800300400"><span class="mb-1 text-body-xs font-bold uppercase tracking-[0.04em] text-brand-secondary dark:text-brand-accent">Телефон</span><span class="text-body-lg font-bold">0 800 300 400</span><span class="mt-1 text-body-sm text-copy-secondary dark:text-slate-400">Безкоштовно, цілодобово (демонстраційний номер)</span></a>
+          <a class="flex flex-col rounded-xl border border-muted bg-white p-5 shadow-card transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary dark:border-slate-700 dark:bg-dark-surface dark:focus-visible:ring-brand-accent" href="https://t.me/WayUA_Support_Bot"><span class="mb-1 text-body-xs font-bold uppercase tracking-[0.04em] text-brand-secondary dark:text-brand-accent">Telegram</span><span class="text-body-lg font-bold">WayUA Support Bot</span><span class="mt-1 text-body-sm text-copy-secondary dark:text-slate-400">Швидка відповідь у чаті 24/7 (демонстраційний бот)</span></a>
+          <a class="flex flex-col rounded-xl border border-muted bg-white p-5 shadow-card transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary dark:border-slate-700 dark:bg-dark-surface dark:focus-visible:ring-brand-accent" href="mailto:support@wayua.com"><span class="mb-1 text-body-xs font-bold uppercase tracking-[0.04em] text-brand-secondary dark:text-brand-accent">Електронна пошта</span><span class="text-body-lg font-bold">support@wayua.com</span><span class="mt-1 text-body-sm text-copy-secondary dark:text-slate-400">Відповідаємо протягом робочого дня</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-footer px-4 pb-8 pt-12 text-body text-muted-inverse sm:px-6" id="contact">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 border-b border-white/10 pb-6 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-8 lg:pb-12">
+      <div class="col-span-1 md:col-span-2 lg:col-span-1">
+        <a class="mb-3 inline-flex items-center gap-2 rounded text-heading-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer" href="index.html"><span class="grid h-9 w-9 place-items-center rounded-control bg-brand-accent text-body text-brand-primary" aria-hidden="true">W</span><span>Way<span class="text-brand-accent">UA</span></span><span class="sr-only"> — на головну</span></a>
+        <p class="mt-3 max-w-footer-copy text-body leading-body text-muted-inverse">WayUA — ваш надійний AI-навігатор у міжнародних поїздках. Поєднуємо транспортні мережі України та Європи в один клік.</p>
+      </div>
+      <div><h2 class="mb-3 text-body font-bold uppercase tracking-[0.04em] text-brand-accent">Навігація</h2><nav class="space-y-2 text-body" aria-label="Навігація у підвалі"><a class="block py-1 transition-colors duration-180 hover:text-brand-accent focus-visible:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer" href="index.html#search">Пошук маршрутів</a><a class="block py-1 transition-colors duration-180 hover:text-brand-accent focus-visible:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer" href="index.html#benefits">Переваги Smart Buffer</a><a class="block py-1 transition-colors duration-180 hover:text-brand-accent focus-visible:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer" href="routes.html">Популярні напрямки</a><a class="block py-1 transition-colors duration-180 hover:text-brand-accent focus-visible:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer" href="calculator.html">Калькулятор вартості</a></nav></div>
+      <div><h2 class="mb-3 text-body font-bold uppercase tracking-[0.04em] text-brand-accent">Пасажирам</h2><nav class="space-y-2 text-body" aria-label="Інформація для пасажирів"><a class="block py-1 transition-colors duration-180 hover:text-brand-accent focus-visible:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer" href="index.html#benefits">Гарантійний фонд та компенсації</a><a class="block py-1 transition-colors duration-180 hover:text-brand-accent focus-visible:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer" href="about.html#how-it-works">Правила перетину кордону</a><a class="block py-1 transition-colors duration-180 hover:text-brand-accent focus-visible:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer" href="index.html#benefits">База знань &amp; Блог</a><a class="block py-1 transition-colors duration-180 hover:text-brand-accent focus-visible:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer" href="about.html#how-it-works">Часті запитання (FAQ)</a></nav></div>
+      <div><h2 class="mb-3 text-body font-bold uppercase tracking-[0.04em] text-brand-accent">Підтримка 24/7</h2><address class="space-y-2 text-body not-italic"><a class="block py-1 break-words font-bold text-brand-accent transition-colors duration-180 hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer" href="tel:0800300400"><span class="mr-1 inline-block w-5 text-center" aria-hidden="true">☎</span>0 800 300 400 (Безкоштовно)</a><a class="block py-1 break-words transition-colors duration-180 hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer" href="https://t.me/WayUA_Support_Bot"><span class="mr-1 inline-block w-5 text-center text-brand-accent" aria-hidden="true">➤</span>Telegram-бот підтримки WayUA (24/7)</a><a class="block py-1 break-words transition-colors duration-180 hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer" href="mailto:support@wayua.com"><span class="mr-1 inline-block w-5 text-center text-brand-accent" aria-hidden="true">✉</span>support@wayua.com</a></address></div>
+    </div>
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 pt-6 text-body-sm text-muted-inverse lg:flex-row lg:items-center lg:gap-6">
+      <p>© 2026 WayUA. Усі права захищено.</p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 md:gap-6"><span id="privacy-policy">Політика конфіденційності</span><span>Угода користувача</span><span>Публічна оферта</span></div>
+    </div>
+  </footer>
+
+</body>
+</html>

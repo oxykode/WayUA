@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "note": "Демонстраційні дані навчального прототипу: ціни, час і рейси вигадані та не є реальними розкладами.",
+    "updated": "2026-11-29"
+  },
+  "routes": [
+    {
+      "id": "kyiv-rome",
+      "from": "Київ",
+      "to": "Рим",
+      "via": "Краків",
+      "transports": ["train", "bus", "air"],
+      "tags": ["Потяг + автобус + літак", "Гарантована стиковка"],
+      "composition": "Потяг УЗ + Автобус + Smart Buffer 4.5h + Літак (WizzAir / Ryanair)",
+      "durationMinutes": 1110,
+      "priceFrom": 3450,
+      "buffer": "4.5",
+      "bufferNote": "Шегині–Медика & трансфер у KRK",
+      "depart": { "time": "06:30", "place": "Київ-Пасажирський", "carrier": "Інтерсіті УЗ №705" },
+      "arrive": { "time": "18:45", "place": "Рим Фьюмічіно (FCO)", "carrier": "Прямий авіарейс", "mode": "air" }
+    },
+    {
+      "id": "lviv-berlin",
+      "from": "Львів",
+      "to": "Берлін",
+      "via": "Перемишль",
+      "transports": ["train"],
+      "tags": ["Залізничний транзит", "Денне сполучення"],
+      "composition": "Потяг УЗ + Smart Buffer 4.0h + Потяг PKP Intercity",
+      "durationMinutes": 850,
+      "priceFrom": 2890,
+      "buffer": "4.0",
+      "bufferNote": "Контроль у Перемишлі",
+      "depart": { "time": "08:15", "place": "Львів Головний", "carrier": "Потяг УЗ №715" },
+      "arrive": { "time": "22:25", "place": "Berlin Hbf", "carrier": "EuroCity EC56", "mode": "train" }
+    },
+    {
+      "id": "kyiv-warsaw",
+      "from": "Київ",
+      "to": "Варшава",
+      "via": "Холм",
+      "transports": ["train"],
+      "tags": ["Нічний потяг", "Без пересадок"],
+      "composition": "Прямий потяг УЗ №67/68 + Smart Buffer 2.0h на кордоні",
+      "durationMinutes": 900,
+      "priceFrom": 1650,
+      "buffer": "2.0",
+      "bufferNote": "Прикордонний контроль у Дорогуську",
+      "depart": { "time": "21:10", "place": "Київ-Пасажирський", "carrier": "Потяг УЗ №67" },
+      "arrive": { "time": "12:10", "place": "Warszawa Centralna", "carrier": "Потяг №68", "mode": "train" }
+    },
+    {
+      "id": "odesa-krakow",
+      "from": "Одеса",
+      "to": "Краків",
+      "via": "Львів",
+      "transports": ["train", "bus"],
+      "tags": ["Потяг + автобус", "Зручний трансфер"],
+      "composition": "Потяг УЗ до Львова + Міжнародний автобус + Smart Buffer 4.5h",
+      "durationMinutes": 1260,
+      "priceFrom": 2150,
+      "buffer": "4.5",
+      "bufferNote": "Пересадка у Львові та контроль у Краківці",
+      "depart": { "time": "07:40", "place": "Одеса-Головна", "carrier": "Потяг УЗ №741" },
+      "arrive": { "time": "04:40", "place": "Kraków MDA", "carrier": "Автобус FlixBus", "mode": "bus" }
+    },
+    {
+      "id": "uzhhorod-vienna",
+      "from": "Ужгород",
+      "to": "Відень",
+      "via": "Чоп",
+      "transports": ["train"],
+      "tags": ["Залізничний транзит", "Денне сполучення"],
+      "composition": "Прямий потяг УЗ №7/8 Ужгород — Будапешт — Відень",
+      "durationMinutes": 780,
+      "priceFrom": 2300,
+      "buffer": "2.0",
+      "bufferNote": "Прикордонний контроль у Чопі та Захоні",
+      "depart": { "time": "07:25", "place": "Ужгород", "carrier": "Потяг УЗ №7" },
+      "arrive": { "time": "20:25", "place": "Wien Hbf", "carrier": "Потяг №8", "mode": "train" }
+    },
+    {
+      "id": "kharkiv-prague",
+      "from": "Харків",
+      "to": "Прага",
+      "via": "Перемишль",
+      "transports": ["train", "bus"],
+      "tags": ["Потяг + автобус", "Найдешевший варіант"],
+      "composition": "Потяг УЗ «Оберіг» до Перемишля + Автобус RegioJet + Smart Buffer 4.0h",
+      "durationMinutes": 1740,
+      "priceFrom": 2650,
+      "buffer": "4.0",
+      "bufferNote": "Пересадка у Перемишлі, обід на вокзалі",
+      "depart": { "time": "14:20", "place": "Харків-Пасажирський", "carrier": "Потяг УЗ №63" },
+      "arrive": { "time": "19:20", "place": "Praha Florenc", "carrier": "Автобус RegioJet", "mode": "bus" }
+    },
+    {
+      "id": "lviv-budapest",
+      "from": "Львів",
+      "to": "Будапешт",
+      "via": "Чоп",
+      "transports": ["train", "air"],
+      "tags": ["Потяг + літак", "Гарантована стиковка"],
+      "composition": "Потяг УЗ до Чопа + Трансфер + Smart Buffer 5.0h + Літак Wizz Air",
+      "durationMinutes": 900,
+      "priceFrom": 2780,
+      "buffer": "5.0",
+      "bufferNote": "Контроль у Захоні та трансфер до BUD",
+      "depart": { "time": "05:50", "place": "Львів Головний", "carrier": "Потяг УЗ №81" },
+      "arrive": { "time": "20:50", "place": "Будапешт Ліст Ференц (BUD)", "carrier": "Wizz Air", "mode": "air" }
+    },
+    {
+      "id": "kyiv-vienna",
+      "from": "Київ",
+      "to": "Відень",
+      "via": "Будапешт",
+      "transports": ["train", "bus"],
+      "tags": ["Нічний потяг", "Потяг + автобус"],
+      "composition": "Потяг УЗ до Чопа + Автобус до Будапешта + Smart Buffer 4.5h + Потяг ÖBB",
+      "durationMinutes": 1500,
+      "priceFrom": 3100,
+      "buffer": "4.5",
+      "bufferNote": "Пересадка в Будапешті",
+      "depart": { "time": "18:10", "place": "Київ-Пасажирський", "carrier": "Потяг УЗ №49" },
+      "arrive": { "time": "19:10", "place": "Wien Hbf", "carrier": "Railjet ÖBB", "mode": "train" }
+    }
+  ],
+  "reviews": [
+    {
+      "id": "olena",
+      "name": "Олена Ковальчук",
+      "initials": "ОК",
+      "route": "Київ → Варшава → Париж",
+      "text": "Найбільше я боялася застрягти на митниці й пропустити літак WizzAir із Варшави. WayUA підібрали потяг із зазором у 4.5 години. На кордоні дійсно була черга, але завдяки буферу я спокійно приїхала в аеропорт за 2 години до вильоту!"
+    },
+    {
+      "id": "markiian",
+      "name": "Маркіян Савченко",
+      "initials": "МС",
+      "route": "Львів → Краків → Відень",
+      "text": "Сервіс — просто знахідка. Отримав один QR-код на весь маршрут. Автобус спізнився на 40 хвилин, але система заздалегідь розрахувала це, і я без жодного нервового зриву встиг на свій пересадний рейс. Рекомендую!"
+    },
+    {
+      "id": "iryna",
+      "name": "Ірина Мельник",
+      "initials": "ІМ",
+      "route": "Харків → Перемишль → Берлін",
+      "text": "Їхала до родини з дитиною, тому найважливіше було мінімум пересадок. Калькулятор показав кошторис по кожному сегменту, а пояснення буфера було зрозумілим навіть мені. Жодних сюрпризів у дорозі."
+    },
+    {
+      "id": "andrii",
+      "name": "Андрій Бондаренко",
+      "initials": "АБ",
+      "route": "Київ → Холм → Прага",
+      "text": "Я студент, тому шукав найдешевший варіант. Фільтр за транспортом і сортування за ціною одразу показали автобусний маршрут із чесною підсумковою ціною без прихованих комісій."
+    }
+  ]
+}

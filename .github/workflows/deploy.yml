@@ -48,6 +48,11 @@ jobs:
       - name: Синтаксис JavaScript
         run: for f in js/*.js; do node --check "$f"; done
 
+      - name: Валідність data/data.json і посилань між сторінками
+        run: |
+          node -e "const d=JSON.parse(require('fs').readFileSync('data/data.json','utf8'));if(!Array.isArray(d.routes)||!Array.isArray(d.reviews)||!d.routes.length||!d.reviews.length)throw new Error('data.json: порожні routes/reviews')"
+          for f in index calculator routes about contacts; do test -f "$f.html" || { echo "::error::Немає $f.html"; exit 1; }; done
+
       - name: Валідність vercel.json
         run: node -e "JSON.parse(require('fs').readFileSync('vercel.json', 'utf8'))"
 

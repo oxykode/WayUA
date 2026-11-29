@@ -109,6 +109,24 @@
   font-weight: 800;
 }
 
+/* ---------- Темна тема: нативні контролі та галерея (решта — утиліти dark: у розмітці) ---------- */
+html.dark {
+  color-scheme: dark;
+}
+.dark .wayua-gallery .swiper-pagination-bullet::before {
+  background: theme("colors.slate.400");
+}
+.dark .wayua-gallery .swiper-pagination-bullet-active::before {
+  background: theme("colors.brand.accent");
+}
+.dark .wayua-gallery .swiper-button-prev,
+.dark .wayua-gallery .swiper-button-next {
+  border-color: theme("colors.slate.700");
+  background: theme("colors.dark-surface");
+  color: theme("colors.brand.accent");
+  box-shadow: none;
+}
+
 /* ---------- Поява секцій при прокрутці (js/main.js додає .reveal-ready лише якщо JS працює) ---------- */
 .reveal-ready .reveal {
   opacity: 0;

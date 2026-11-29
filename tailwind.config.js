@@ -1,7 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   // Класи шукаються і в HTML, і в JS (віджет та валідація додають класи стану динамічно).
-  content: ["./index.html", "./js/**/*.js"],
+  content: ["./*.html", "./js/**/*.js"],
+  // Темна тема вмикається класом .dark на <html> (js/theme.js); вибір зберігається в localStorage.
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
@@ -20,6 +22,9 @@ module.exports = {
         page: "#F2F3FF",
         muted: "#E2E7FF",
         footer: "#050E1A",
+        // Темна тема: сторінка #0A1020, картки #111B2E
+        "dark-page": "#0A1020",
+        "dark-surface": "#111B2E",
         success: "#10B981",
         "success-ink": "#047857",
         // #C81E1E: ≥ 4,5:1 і на білому (5,74), і на фоні сторінки (5,20) — WCAG 1.4.3
