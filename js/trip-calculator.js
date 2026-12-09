@@ -233,6 +233,10 @@
   function initCalculator(form) {
     const byId = (id) => form.ownerDocument.getElementById(id);
 
+    const params = new URLSearchParams(window.location.search);
+    const requestedOrigin = params.get("origin");
+    const requestedDestination = params.get("destination");
+
     const ui = {
       origin: byId("trip-origin"),
       destination: byId("trip-destination"),
@@ -250,8 +254,16 @@
       modeError: byId("trip-mode-error"),
       trainRadio: byId("trip-mode-train"),
       trainCaption: byId("trip-train-caption"),
-      transferRadio: byId("trip-mode-transfer")
+      transferRadio: byId("trip-mode-transfer"),
+      copyButton: byId("trip-cost-route-link")
     };
+
+    if (ORIGINS.includes(requestedOrigin) && ui.origin) {
+      ui.origin.value = requestedOrigin;
+    }
+    if (DESTINATIONS.includes(requestedDestination) && ui.destination) {
+      ui.destination.value = requestedDestination;
+    }
     const TRAIN_CAPTION_DEFAULT = ui.trainCaption ? ui.trainCaption.textContent : "";
 
     const itemKeys = ["fare", "insurance", "luggage", "guarantee", "service", "discount"];
@@ -454,6 +466,59 @@
     form.addEventListener("reset", () => {
       touched.clear();
       window.requestAnimationFrame(update);
+    });
+
+    ui.copyButton.addEventListener("click", async () => {
+      const firstInvalid = update();
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      const mode = getMode();
+      const modeName = t(MODES[mode].name);
+      const passengers = Number(ui.passengers.value);
+      const summary = [
+        t("WayUA — дані маршруту"),
+        `${t("Маршрут")}: ${t(CITIES[ui.origin.value].name)} → ${t(CITIES[ui.destination.value].name)}`,
+        `${t("Транспорт")}: ${modeName}`,
+        `${t("Пасажири")}: ${formatPassengers(passengers)}`,
+        `${t("Великий багаж")}: ${ui.luggage.checked ? t("так") : t("ні")}`,
+        `${t("Поїздка")}: ${ui.roundTrip.checked ? t("туди й назад") : t("в один бік")}`,
+        `${t("Відстань")}: ${ui.distance.textContent}`,
+        `${t("Час у дорозі")}: ${ui.duration.textContent}`,
+        `${t("Разом")}: ${ui.total.textContent}`,
+        `${t("На 1 особу")}: ${ui.perPerson.textContent}`,
+        ui.explanation.textContent
+      ].join("\n");
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(summary);
+        } else {
+          const textarea = document.createElement("textarea");
+          textarea.value = summary;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.append(textarea);
+          textarea.select();
+          const copied = document.execCommand("copy");
+          textarea.remove();
+          if (!copied) throw new Error("Clipboard copy failed");
+        }
+
+        const originalText = ui.copyButton.textContent;
+        ui.copyButton.textContent = t("Скопійовано");
+        window.setTimeout(() => {
+          ui.copyButton.textContent = originalText;
+        }, 1800);
+      } catch (error) {
+        ui.copyButton.textContent = t("Не вдалося скопіювати");
+        window.setTimeout(() => {
+          ui.copyButton.textContent = t("Скопіювати маршрут");
+        }, 1800);
+      }
     });
 
     // Зміна мови: перемальовуємо результат і повідомлення про помилки.
