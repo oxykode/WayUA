@@ -236,6 +236,36 @@
     const params = new URLSearchParams(window.location.search);
     const requestedOrigin = params.get("origin");
     const requestedDestination = params.get("destination");
+    const cityAliases = {
+      kyiv: ["kyiv", "київ", "kiev", "kiyv"],
+      lviv: ["lviv", "львів", "lvov"],
+      kharkiv: ["kharkiv", "харків", "kharkov"],
+      odesa: ["odesa", "одеса", "odessa"],
+      dnipro: ["dnipro", "дніпро", "dnipropetrovsk"],
+      vinnytsia: ["vinnytsia", "вінниця"],
+      uzhhorod: ["uzhhorod", "ужгород"],
+      przemysl: ["przemysl", "перемишль", "przemysl"],
+      chelm: ["chelm", "холм", "chelm"],
+      krakow: ["krakow", "краків", "cracow"],
+      warsaw: ["warsaw", "варшава"],
+      budapest: ["budapest", "будапешт"],
+      vienna: ["vienna", "відень", "wien"],
+      prague: ["prague", "прага"],
+      berlin: ["berlin", "берлін"],
+      rome: ["rome", "рим"],
+      paris: ["paris", "париж"]
+    };
+    const findCityKey = (value, allowed) => {
+      if (!value) return "";
+      const normalized = value
+        .trim()
+        .toLocaleLowerCase("uk")
+        .replace(/[,].*$/, "")
+        .replace(/\s+/g, " ");
+      return allowed.find((key) => cityAliases[key].some((alias) => normalized === alias || normalized.startsWith(`${alias} `)));
+    };
+    const requestedOriginKey = findCityKey(requestedOrigin, ORIGINS);
+    const requestedDestinationKey = findCityKey(requestedDestination, DESTINATIONS);
 
     const ui = {
       origin: byId("trip-origin"),
@@ -258,11 +288,11 @@
       copyButton: byId("trip-cost-route-link")
     };
 
-    if (ORIGINS.includes(requestedOrigin) && ui.origin) {
-      ui.origin.value = requestedOrigin;
+    if (ORIGINS.includes(requestedOriginKey) && ui.origin) {
+      ui.origin.value = requestedOriginKey;
     }
-    if (DESTINATIONS.includes(requestedDestination) && ui.destination) {
-      ui.destination.value = requestedDestination;
+    if (DESTINATIONS.includes(requestedDestinationKey) && ui.destination) {
+      ui.destination.value = requestedDestinationKey;
     }
     const TRAIN_CAPTION_DEFAULT = ui.trainCaption ? ui.trainCaption.textContent : "";
 

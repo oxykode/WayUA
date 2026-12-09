@@ -184,26 +184,6 @@
 
   function routeCard(route) {
     const card = el("article", CLS.card);
-    const cityKeys = {
-      "Київ": "kyiv",
-      "Львів": "lviv",
-      "Харків": "kharkiv",
-      "Одеса": "odesa",
-      "Дніпро": "dnipro",
-      "Вінниця": "vinnytsia",
-      "Ужгород": "uzhhorod",
-      "Перемишль": "przemysl",
-      "Холм": "chelm",
-      "Краків": "krakow",
-      "Варшава": "warsaw",
-      "Будапешт": "budapest",
-      "Відень": "vienna",
-      "Прага": "prague",
-      "Берлін": "berlin",
-      "Рим": "rome",
-      "Париж": "paris"
-    };
-
     const head = el("div", CLS.head);
     const main = el("div", CLS.headMain);
     const titleRow = el("div", CLS.titleRow);
@@ -214,16 +194,17 @@
     const side = el("div", CLS.side);
     const time = el("div");
     time.append(el("p", CLS.sideLabel, t("Час у дорозі")), el("p", CLS.sideValue, formatDuration(route.durationMinutes)));
-    const link = el("a", CLS.cta);
-    const origin = cityKeys[route.from];
-    const destination = cityKeys[route.to];
-    link.href = origin && destination
-      ? `calculator.html?origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}`
-      : "calculator.html";
-    link.setAttribute("aria-label", t("Розрахувати вартість: {from} — {to}", { from: t(route.from), to: t(route.to) }));
-    link.append(`${t("Розрахувати")} `, el("span", "", "↗"));
-    link.lastChild.setAttribute("aria-hidden", "true");
-    side.append(time, el("strong", CLS.price, formatPrice(route.priceFrom)), link);
+    const buyButton = el("button", CLS.cta, t("Купити квиток"));
+    buyButton.type = "button";
+    buyButton.setAttribute("aria-label", t("Купити квиток: {from} — {to}", { from: t(route.from), to: t(route.to) }));
+    buyButton.addEventListener("click", () => {
+      const modal = document.getElementById("payment-modal");
+      const closeButton = document.getElementById("payment-modal-close");
+      if (!modal || typeof modal.showModal !== "function") return;
+      modal.showModal();
+      closeButton?.focus();
+    });
+    side.append(time, el("strong", CLS.price, formatPrice(route.priceFrom)), buyButton);
     head.append(main, side);
 
     const line = el("ol", CLS.timeline);
@@ -304,6 +285,12 @@
   document.addEventListener("wayua:langchange", () => {
     if (loadedReviews) renderReviews(loadedReviews);
   });
+
+  const paymentModal = document.getElementById("payment-modal");
+  const paymentModalClose = document.getElementById("payment-modal-close");
+  if (paymentModal && paymentModalClose) {
+    paymentModalClose.addEventListener("click", () => paymentModal.close());
+  }
 
   if (routesList) initRoutes();
   if (reviewsList) initReviews();
